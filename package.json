@@ -1,47 +1,30 @@
 {
-  "name": "suparepo",
+  "name": "docs.supacode.sh",
+  "version": "0.1.0",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "type": "module",
   "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "supaimg.desktop:dev": "cd apps/supaimg-desktop && bun run tauri -- dev",
-    "supaimg.desktop:build": "cd apps/supaimg-desktop && bun run tauri -- build",
-    "supaimg.app:dev": "bun run --filter supaimg.app dev",
-    "supaimg.app:build": "bun run --filter supaimg.app build",
-    "supacode.sh:build": "bun run --filter supacode.sh build",
-    "supabit.app:dev": "bun run --filter supabit.app dev",
-    "workflows:gen": "bun scripts/generate-workflows.ts",
-    "workflows:check": "bun scripts/generate-workflows.ts --check",
-    "lint": "bun run workflows:check && oxlint .",
-    "lint:fix": "oxlint --fix .",
-    "fmt": "oxfmt .",
-    "fmt:check": "oxfmt --check .",
-    "check-types": "turbo run check-types",
-    "prepare": "husky"
+    "dev": "next dev --port 3003",
+    "build": "next build",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/ui": "*",
+    "@tailwindcss/postcss": "^4.1.18",
+    "fumadocs-core": "^16.5.0",
+    "fumadocs-mdx": "^14.2.6",
+    "fumadocs-ui": "^16.5.0",
+    "next": "16.1.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
-    "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
-    "oxfmt": "^0.24.0",
-    "oxlint": "^1.39.0",
-    "prettier": "^3.7.4",
-    "turbo": "^2.7.5",
+    "@repo/typescript-config": "*",
+    "@types/mdx": "^2.0.13",
+    "@types/node": "^22.15.3",
+    "@types/react": "19.2.8",
+    "@types/react-dom": "19.2.3",
     "typescript": "5.9.2"
-  },
-  "lint-staged": {
-    "*": "oxfmt --no-error-on-unmatched-pattern",
-    "*.{js,jsx,ts,tsx,mjs,cjs}": "bun run lint",
-    "apps/supaimg-desktop/src-tauri/**/*.rs": [
-      "bash -c 'cargo fmt --manifest-path apps/supaimg-desktop/src-tauri/Cargo.toml --all -- --check'",
-      "bash -c 'cargo clippy --manifest-path apps/supaimg-desktop/src-tauri/Cargo.toml --all -- -D warnings'"
-    ]
-  },
-  "engines": {
-    "node": ">=18"
-  },
-  "packageManager": "bun@1.3.2"
+  }
 }
