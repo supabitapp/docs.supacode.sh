@@ -6,6 +6,9 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <DocsLayout
       tree={source.getPageTree()}
+      sidebar={{
+        defaultOpenLevel: 1,
+      }}
       nav={{
         title: (
           <div className="flex items-center gap-2">
