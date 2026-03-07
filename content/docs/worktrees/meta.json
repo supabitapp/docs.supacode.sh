@@ -1,0 +1,10 @@
+{
+  "title": "Worktrees",
+  "pages": [
+    "repositories",
+    "worktrees",
+    "creating-worktrees",
+    "archived-worktrees",
+    "opening-worktrees"
+  ]
+}

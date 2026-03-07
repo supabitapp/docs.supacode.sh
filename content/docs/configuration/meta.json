@@ -1,0 +1,9 @@
+{
+  "title": "Configuration",
+  "pages": [
+    "repository-settings",
+    "setup-and-archive-scripts",
+    "settings-and-storage",
+    "updates"
+  ]
+}
