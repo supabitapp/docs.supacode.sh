@@ -1,25 +1,60 @@
 ---
 title: Tips
-description: Tips and tricks for getting the most out of Supacode
+description: Small workflow choices that make Supacode much more effective
 ---
 
-## Naming worktrees
+## Give worktrees real names
 
-Supacode creates worktrees with random branch names by default. There are a few ways to give them meaningful names.
+Supacode can create worktrees quickly with generated branch names. That is great for speed, but branch names become your mental map when several worktrees are alive at once.
 
-### Rename the branch directly
+Use one of these approaches:
 
-```bash
-git branch -m "feature/new-login"
-```
+- Enable prompted worktree creation so you name the branch up front
+- Rename the branch from the title bar after creation
+- Teach your agent to rename branches before it starts working
 
-### Tap the branch name in the top bar
-
-Click the branch name at the top of the terminal to open the rename dialog.
+Click the branch name in the toolbar to rename it without leaving the app.
 
 ![Rename Branch](/rename-branch.png)
 
-### Let your agent do it automatically
+## Auto-start your agent
+
+Repository setup scripts are the cleanest way to make every new worktree boot into the same workflow.
+
+Examples:
+
+```bash
+codex
+```
+
+```bash
+claude --dangerously-skip-permissions
+```
+
+![Setup Script](/setup-script-claude.png)
+
+## Use Run Script for the one command you repeat
+
+If you keep typing the same command in every worktree, put it in [Run Script](/run-script) instead of relying on shell history.
+
+Good examples:
+
+- `pnpm dev`
+- `pnpm test --watch`
+- `bin/rails server`
+- `cargo test`
+
+## Archive aggressively
+
+Delete removes the worktree directory. Archive only hides the worktree from the active list.
+
+If you are not sure whether a branch is truly done, archive it first and come back later.
+
+## Let Ghostty own terminal customization
+
+Supacode embeds Ghostty. If you want different terminal colors, fonts, or terminal-level keybindings, change your Ghostty config instead of looking for a parallel terminal settings layer inside Supacode.
+
+## Let your agent rename branches automatically
 
 Add this to your `AGENTS.md` (or `CLAUDE.md`, `.cursorrules`, etc.):
 
@@ -29,4 +64,4 @@ if it's something generic like an animal name, name it accordingly.
 Do not do this for main branch.
 ```
 
-The agent will rename the branch to match the task before starting work.
+That keeps agent-created worktrees legible without slowing down fast creation.

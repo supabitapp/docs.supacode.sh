@@ -1,0 +1,63 @@
+---
+title: Setup and Archive Scripts
+description: Automate the beginning and end of a worktree's lifecycle
+---
+
+Supacode lets each repository define plain shell snippets for worktree setup and archive.
+
+## Setup script
+
+The setup script launches once after a new worktree is created.
+
+Good setup scripts:
+
+- start your coding agent
+- install dependencies
+- copy local environment files
+- boot a local service you always need
+
+Example:
+
+```bash
+codex
+```
+
+Or:
+
+```bash
+pnpm install
+pnpm prisma generate
+```
+
+![Setup Script](/setup-script-claude.png)
+
+Supacode runs the setup inside the new worktree's terminal context, so the output is visible immediately in the app.
+
+## Archive script
+
+The archive script runs before a worktree is archived.
+
+Good archive scripts:
+
+- stop Docker Compose
+- kill background processes
+- remove temp files
+- shut down local infrastructure that should not survive archive
+
+Example:
+
+```bash
+docker compose down
+```
+
+If the archive script fails, the archive does not proceed.
+
+## Where scripts live
+
+Scripts are repository settings. They are editable in the repository settings UI and can also live in `supacode.json` at the repository root.
+
+## Related docs
+
+- [Run Script](/run-script)
+- [Archived Worktrees](/archived-worktrees)
+- [Repository Settings](/repository-settings)

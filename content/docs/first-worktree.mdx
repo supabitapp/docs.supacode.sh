@@ -1,0 +1,40 @@
+---
+title: Your First Worktree
+description: Create a worktree, open it, and start working in isolation
+---
+
+A worktree in Supacode is a real git worktree backed by its own branch and directory. It gives you a clean place to run an agent, a dev server, or a one-off fix without touching your other branches.
+
+## Create one
+
+- Press **⌘N**
+- Or use the repository actions in the sidebar
+- If prompted, choose a branch name and base ref
+- If not prompted, Supacode creates a worktree with a generated branch name
+
+## What happens after creation
+
+A newly created worktree is:
+
+- added to the selected repository in the sidebar
+- created under `~/.supacode/repos/<repository-name>/`
+- selected automatically
+- given its own terminal state
+- eligible to run the repository's setup script once
+
+![Worktree Sidebar](/worktree-sidebar.png)
+
+## What to do next
+
+Most first sessions look like this:
+
+1. Open the worktree in your editor with **⌘O**
+2. Let the initial terminal open
+3. Run your agent or dev command
+4. Configure [setup scripts](/setup-and-archive-scripts) or a reusable [run script](/run-script) if the workflow will repeat
+
+## Next
+
+- [Creating Worktrees](/creating-worktrees)
+- [Open In: Editors, Terminals, and Finder](/opening-worktrees)
+- [Terminal Overview](/terminal)

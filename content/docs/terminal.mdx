@@ -1,0 +1,38 @@
+---
+title: Terminal Overview
+description: The built-in Ghostty-backed terminal for each worktree
+---
+
+Supacode embeds a terminal directly in the detail pane so you can stay in the worktree while you code, test, and run agents.
+
+## Built on Ghostty
+
+Supacode uses GhosttyKit for terminal rendering and behavior. That means terminal theming and many terminal-level shortcuts follow your Ghostty configuration instead of a parallel terminal implementation.
+
+## One terminal state per worktree
+
+Every worktree gets its own terminal state. When you switch worktrees, Supacode restores that worktree's tabs, splits, notifications, and focused surface state inside the app.
+
+## First tab behavior
+
+When a worktree is opened for the first time, Supacode can ensure an initial tab exists. If the worktree was just created and a setup script is configured, that first tab can launch the setup script automatically.
+
+## Core actions
+
+From the terminal area you can:
+
+- open a new terminal tab
+- close the focused surface
+- close the focused tab
+- search terminal output
+- split the current terminal into panes
+
+## Theming
+
+Appearance mode is controlled by Supacode, but terminal theming follows Ghostty. If you want the terminal palette to change with light and dark mode, configure that in your Ghostty config.
+
+## Related docs
+
+- [Tabs and Splits](/tabs-and-splits)
+- [Search and Navigation](/search-and-navigation)
+- [Notifications](/notifications)

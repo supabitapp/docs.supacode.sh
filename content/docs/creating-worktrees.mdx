@@ -1,0 +1,57 @@
+---
+title: Creating Worktrees
+description: Prompted creation, base refs, and file-copy behavior for new worktrees
+---
+
+Supacode supports both fast worktree creation and a more explicit prompted flow.
+
+## Fast creation
+
+With fast creation, Supacode generates a branch name and creates the worktree immediately.
+
+This is useful when you want to spin up a scratch branch quickly and rename it later.
+
+## Prompted creation
+
+If **Prompt for branch name during creation** is enabled in Worktree settings, Supacode asks for:
+
+- a branch name
+- a base ref
+
+The branch name must be:
+
+- non-empty
+- free of spaces
+- valid as a git branch name
+- unique among local branches
+
+## Choosing the base ref
+
+Supacode loads branch refs from git and offers an automatic base ref. In practice, automatic usually resolves to the repository's default remote branch, falling back to the current local head when needed.
+
+You can also choose a repository-specific default base ref in [Repository Settings](/repository-settings).
+
+## Copying files into new worktrees
+
+Repository settings let you control whether Supacode copies:
+
+- ignored files
+- untracked files
+
+These options are useful when a worktree needs local state like generated assets or non-committed environment files.
+
+For bare repositories, copy flags are disabled.
+
+## What runs on creation
+
+After a worktree is created, Supacode can:
+
+- focus the new worktree automatically
+- open the initial terminal
+- run the repository's setup script once
+
+## Related docs
+
+- [Your First Worktree](/first-worktree)
+- [Repository Settings](/repository-settings)
+- [Setup and Archive Scripts](/setup-and-archive-scripts)

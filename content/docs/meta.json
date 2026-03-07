@@ -1,4 +1,30 @@
 {
   "title": "Documentation",
-  "pages": ["index", "tips", "faq", "privacy"]
+  "pages": [
+    "index",
+    "installation",
+    "first-repository",
+    "first-worktree",
+    "repositories",
+    "worktrees",
+    "creating-worktrees",
+    "archived-worktrees",
+    "opening-worktrees",
+    "terminal",
+    "tabs-and-splits",
+    "search-and-navigation",
+    "notifications",
+    "command-palette",
+    "run-script",
+    "setup-and-archive-scripts",
+    "github-cli-integration",
+    "pull-requests-and-ci",
+    "repository-settings",
+    "settings-and-storage",
+    "updates",
+    "keyboard-shortcuts",
+    "tips",
+    "privacy",
+    "faq"
+  ]
 }

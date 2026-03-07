@@ -3,36 +3,42 @@ title: FAQ
 description: Frequently asked questions about Supacode
 ---
 
-# Frequently Asked Questions
+## Why macOS 26 or newer?
 
-## Why macOS 26 Tahoe only?
+Supacode currently targets macOS 26.0+ and is implemented as a native SwiftUI app with GhosttyKit.
 
-Liquid Glass makes it difficult to provide good enough UI/UX on older OS versions, hence the restriction.
+## Where are worktrees stored?
 
-## How do I get proper naming for my worktrees?
+Managed worktrees live under `~/.supacode/repos/<repository-name>/`.
 
-Ask your agent to do it before a task. This keeps your parallel workstreams organized and easy to identify.
+## Do I need the GitHub CLI?
 
-## How do I configure the Terminal?
+Only for GitHub features. Core repository, worktree, and terminal workflows work without `gh`.
 
-Supacode respects your Ghostty config. Do your configurations there at `~/.config/ghostty/config`.
+## Can I use bare repositories?
 
-## Where is my Git client?
-
-Opening lazygit as a split works out really well. Install it with `brew install lazygit` and run it alongside your agent.
-
-## How do I start a coding agent automatically?
-
-Start it as a setup script for the repo in Settings (**⌘,**). The agent will launch automatically when you open that repository.
+Yes. Supacode supports bare repositories, but copy-ignored and copy-untracked creation flags are disabled there.
 
 ## What agents are supported?
 
-Any terminal-based coding agent works with Supacode:
+Any terminal-based agent that can run in a shell works well in Supacode, including Codex, Claude Code, Opencode, Aider, and similar tools.
 
-- Claude Code
-- Codex
-- Opencode
-- Aider
-- And more...
+## How do I start an agent automatically?
 
-Supacode runs agents directly in the terminal without any translation layer.
+Put the agent command in the repository setup script. New worktrees can launch that script automatically after creation.
+
+## How do I theme the terminal?
+
+Supacode respects Ghostty's config. Adjust terminal appearance in `~/.config/ghostty/config`.
+
+## What is the difference between archive and delete?
+
+Archive hides a worktree from the active list but keeps it on disk. Delete removes the worktree directory and can also remove the local branch depending on your settings.
+
+## How do I get meaningful branch names?
+
+Enable prompted worktree creation, rename from the toolbar, or teach your agent to rename the branch before it starts.
+
+## Where should I report a bug?
+
+Open an issue at [github.com/supabitapp/supacode/issues](https://github.com/supabitapp/supacode/issues).

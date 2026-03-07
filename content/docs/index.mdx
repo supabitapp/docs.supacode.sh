@@ -1,33 +1,40 @@
 ---
-title: Getting Started
-description: Your first run
+title: Supacode Docs
+description: Run terminal-first coding workflows across isolated git worktrees on macOS
 ---
 
-_Documentation is a WIP_
+Supacode is a native macOS app for running terminal-based coding workflows across multiple git worktrees. It combines repository management, a Ghostty-backed terminal, GitHub CLI integration, and per-repository automation in one window.
 
-## Adding repository
+## Core workflow
 
-Add a git repository to the app.
-
-![Add Repository](/add-repository.png)
-
-After adding a new repo, you should see your repo and its worktrees (if any) in the sidebar.
+1. [Install Supacode](/installation)
+2. [Add a repository](/first-repository)
+3. [Create a worktree](/first-worktree)
+4. [Open it in the right tool](/opening-worktrees)
+5. [Run your agent or dev command](/run-script)
 
 ![Worktree Sidebar](/worktree-sidebar.png)
 
-- Create a new worktree with ⌘ + N
+## What Supacode covers
 
-## Auto-Starting Coding Agents
+- [Repositories](/repositories) and [worktrees](/worktrees)
+- A built-in [terminal](/terminal) with [tabs and splits](/tabs-and-splits)
+- [GitHub CLI integration](/github-cli-integration) and [PR / CI workflows](/pull-requests-and-ci)
+- [Repository settings](/repository-settings), [scripts](/setup-and-archive-scripts), and local [storage](/settings-and-storage)
 
-You can configure Supacode to automatically start a coding agent when creating a new worktree:
+## Good first reads
 
-1. Open Settings with **⌘,**
-2. Add a setup script for your repo
+- [Installation](/installation)
+- [Your First Repository](/first-repository)
+- [Your First Worktree](/first-worktree)
+- [Run Script](/run-script)
+- [FAQ](/faq)
 
-For instance:
+## A good mental model
 
-```bash
-claude --dangerously-skip-permissions
-```
+Supacode is best thought of as a worktree command center:
 
-![Setup Script](/setup-script-claude.png)
+- repositories are the top-level container
+- worktrees are the unit of parallel work
+- the terminal is where the work happens
+- GitHub integration adds PR and CI awareness without replacing `gh`

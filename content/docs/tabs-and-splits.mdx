@@ -1,0 +1,44 @@
+---
+title: Tabs and Splits
+description: Organize one worktree into multiple terminal tabs and pane layouts
+---
+
+Supacode's terminal is not limited to a single shell. Each worktree can have multiple tabs, and each tab can contain split panes.
+
+## Tabs
+
+Use terminal tabs when the commands are logically separate:
+
+- one tab for your agent
+- one tab for a dev server
+- one tab for tests
+- one tab for a git client such as `lazygit`
+
+The tab context menu supports:
+
+- Close Tab
+- Close Other Tabs
+- Close Tabs to the Right
+- Close All
+
+## Splits
+
+Use splits when the commands belong together in the same tab.
+
+Supacode supports split creation in multiple directions, and the split tree can be resized, equalized, or zoomed through Ghostty split actions.
+
+## Reorganizing layouts
+
+The split tree view supports drag-and-drop reorganization, so you can reshape a tab as your workflow changes.
+
+## Good patterns
+
+- put the long-running agent on the left and your app logs on the right
+- keep tests below the main shell so failures stay visible
+- use a fresh tab for risky commands instead of disturbing your main split layout
+
+## Related docs
+
+- [Terminal Overview](/terminal)
+- [Run Script](/run-script)
+- [Search and Navigation](/search-and-navigation)
