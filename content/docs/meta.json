@@ -2,6 +2,7 @@
   "title": "Documentation",
   "pages": [
     "getting-started",
+    "worktree",
     "keyboard-shortcuts",
     "terminal",
     "github",

@@ -5,7 +5,6 @@
     "tabs-and-splits",
     "search-and-navigation",
     "notifications",
-    "command-palette",
-    "run-script"
+    "command-palette"
   ]
 }
