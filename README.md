@@ -14,9 +14,6 @@ Documentation site for Supacode, a native macOS app for terminal-first coding wo
 bun install
 bun run dev
 ```
-
-The local dev server runs on `http://localhost:3003`.
-
 ## Checks
 
 ```sh
