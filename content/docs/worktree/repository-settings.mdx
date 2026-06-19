@@ -19,6 +19,16 @@ From the repository settings UI, you can change:
 
 Supacode also persists the selected "Open in" target for each repository.
 
+### Opening worktrees in Zed
+
+When the "Open in" target is **Zed**, Supacode opens each worktree as its own Zed window, and focuses the existing window when that worktree is already open.
+
+This relies on Zed's `cli_default_open_behavior` setting being `new_window`. Zed's default is `existing_window`, which makes every worktree collapse into a single shared window. Set it from Zed via `zed://settings/cli_default_open_behavior`, or add to your Zed `settings.json`:
+
+```json
+"cli_default_open_behavior": "new_window"
+```
+
 ## On-disk file
 
 If a repository contains a `supacode.json` file at its root, Supacode reads and writes repository settings there.
